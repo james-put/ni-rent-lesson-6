@@ -1,3 +1,5 @@
+import sys
+
 from src.manager import Manager
 from src.models import Parameters
 
@@ -62,10 +64,31 @@ def display_tenants(manager):
                 month_year = f"{transfer.settlement_month}/{transfer.settlement_year}" if transfer.settlement_month and transfer.settlement_year else "N/A"
                 print(f"      • {format_currency(transfer.amount_pln):>15}  Date: {transfer.date}  Period: {month_year}")
 
-
-if __name__ == '__main__':
+def display_interactive_function(apartment, year, month):
     parameters = Parameters()
     manager = Manager(parameters)
+    
+    print(apartment, year, month)
+    settlement = manager.get_settlement(apartment, year, month)   
+    tenants_settlements = manager.create_tenants_settlements(settlement)
+
+    print(f"\n Rozliczenie dla mieszkania {apartment} w roku {year}, miesiącu {month}")
+    print(settlement)
+    for ts in tenants_settlements:
+        print(ts)
+
+if __name__ == '__main__':
+    arguments = sys.argv
+    apartment = sys.argv[1]
+    year = int(sys.argv[2])
+    month = int(sys.argv[3])
+    
+    parameters = Parameters()
+    manager = Manager(parameters)
+    
+    if sys.argv[1] is not None:
+        display_interactive_function(apartment, year, month)
+
 
     display_apartments(manager)
     display_tenants(manager)

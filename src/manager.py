@@ -71,4 +71,16 @@ class Manager:
             )
         for tenant in tenants_in_apartment ] 
     
+    def check_deposits(self) -> bool:
+        required_deposits = sum(
+            tenant.deposit_pln for tenant in self.tenants.values()
+        )
+        paid_deposits = sum(
+            bill.amount_pln for bill in self.bills if bill.type == "deposit"
+        )
+        return paid_deposits == required_deposits
+        
+
+        
+        
     
